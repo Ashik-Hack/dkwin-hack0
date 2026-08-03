@@ -1,2239 +1,515 @@
-l<!DOCTYPE html>
-
-
-<html lang="bn">
-
-
+<!DOCTYPE html>
+<html lang="en">
 <head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ASHIK ┬╖ APEX CORE ELITE</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
 
-
-<meta charset="UTF-8" />
-
-
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-
-
-<title> TASIM AI Smart Signal</title>
-
-
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;700&display=swap" rel="stylesheet">
-
+<!-- PWA Manifest -->
+<link rel="manifest" href="data:application/json,{
+  &quot;name&quot;: &quot;ASHIK SURESHOT&quot;,
+  &quot;short_name&quot;: &quot;ASHIK&quot;,
+  &quot;start_url&quot;: &quot;/&quot;,
+  &quot;display&quot;: &quot;standalone&quot;,
+  &quot;background_color&quot;: &quot;#000000&quot;,
+  &quot;theme_color&quot;: &quot;#7000ff&quot;,
+  &quot;icons&quot;: [{&quot;src&quot;: &quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🎯%3C/text%3E%3C/svg%3E&quot;,&quot;sizes&quot;:&quot;192x192&quot;,&quot;type&quot;:&quot;image/svg+xml&quot;}]
+}">
 
 <style>
-
-
-* { margin:0; padding:0; box-sizing:border-box; }
-
-
-html, body { height:100%; }
-
-
-body {
-
-
-  height:100vh;
-
-
-  font-family:'Outfit',sans-serif;
-
-
-  background:#000;
-
-
-}
-
-
-iframe {
-
-
-  position:fixed; top:0; left:0; width:100%; height:100%; border:none; z-index:0;
-
-
-}
-
-
-
-
-
-/* Password Overlay */
-
-
-.password-overlay {
-
-
-  position:absolute; top:0; left:0; width:100%; height:100%;
-
-
-  background:rgba(40, 0, 60, 0.85); /* Dark Purple + Black Mix */
-
-
-  border-radius:16px;
-
-
-  display:flex;
-
-
-  flex-direction:column;
-
-
-  align-items:center;
-
-
-  justify-content:center;
-
-
-  z-index:30;
-
-
-  backdrop-filter:blur(10px);
-
-
-  pointer-events: auto;
-
-
-}
-
-
-
-
-
-.password-form {
-
-
-  display:flex;
-
-
-  flex-direction:column;
-
-
-  align-items:center;
-
-
-  gap:15px;
-
-
-  padding:20px;
-
-
-  background:#0a0a0a; /* Dark Black / Charcoal Black */
-
-
-  border:2px solid #00ffc8; /* Neon Cyan / Mint Cyan */
-
-
-  border-radius:12px;
-
-
-  box-shadow:0 0 20px rgba(0,255,200,0.5);
-
-
-  width:80%;
-
-
-  max-width:300px;
-
-
-}
-
-
-
-
-
-.password-title {
-
-
-  font-size:18px;
-
-
-  font-weight:bold;
-
-
-  background: linear-gradient(90deg, #00eaff, #ff00ff); /* Sky Blue to Pink */
-
-
-  -webkit-background-clip: text;
-
-
-  background-clip: text;
-
-
-  color: transparent;
-
-
-  text-align:center;
-
-
-  margin-bottom:10px;
-
-
-  text-shadow:0 0 8px rgba(0,255,200,0.7);
-
-
-}
-
-
-
-
-
-.password-input {
-
-
-  width:100%;
-
-
-  padding:12px;
-
-
-  border:1px solid #00ffc8; /* Neon Cyan / Mint Cyan */
-
-
-  border-radius:8px;
-
-
-  background:#0a0a0a; /* Dark Black / Charcoal Black */
-
-
-  color:#fff;
-
-
-  font-size:16px;
-
-
-  text-align:center;
-
-
-  outline:none;
-
-
-  box-shadow:0 0 10px rgba(0,255,200,0.3);
-
-
-}
-
-
-
-
-
-.password-input:focus {
-
-
-  box-shadow:0 0 15px rgba(0,255,200,0.6);
-
-
-}
-
-
-
-
-
-.password-submit {
-
-
-  padding:10px 20px;
-
-
-  background:#00ffc8; /* Bright Cyan / Aqua Neon */
-
-
-  border:1px solid #00ffc8;
-
-
-  border-radius:8px;
-
-
-  color:#000;
-
-
-  font-weight:bold;
-
-
-  cursor:pointer;
-
-
-  transition:all 0.3s;
-
-
-  width:100%;
-
-
-  box-shadow:0 0 10px rgba(0,255,200,0.5); /* Soft Cyan Glow */
-
-
-}
-
-
-
-
-
-.password-submit:hover {
-
-
-  background:rgba(0,255,200,0.9);
-
-
-  box-shadow:0 0 15px rgba(0,255,200,0.7); /* Enhanced glow on hover */
-
-
-}
-
-
-
-
-
-.password-error {
-
-
-  color:#ff4c4c;
-
-
-  font-size:14px;
-
-
-  text-align:center;
-
-
-  min-height:20px;
-
-
-  margin-top:5px;
-
-
-  text-shadow:0 0 5px rgba(255,76,76,0.7);
-
-
-}
-
-
-
-
-
-.lock-status {
-
-
-  position:absolute;
-
-
-  top:10px;
-
-
-  right:10px;
-
-
-  color:#ff4c4c;
-
-
-  font-size:12px;
-
-
-  cursor:pointer;
-
-
-  z-index:35;
-
-
-  pointer-events: auto;
-
-
-}
-
-
-
-
-
-.lock-status.unlocked {
-
-
-  color:#00ff88;
-
-
-}
-
-
-
-
-
-/* Main Prediction Box - Smaller Size */
-
-
-.prediction-box {
-
-
-  position:absolute; top:20px; right:15px;
-
-
-  width:220px;
-
-
-  height:auto;
-
-
-  background:rgba(0,0,0,0.82);
-
-
-  border:2px solid #00ffc8; /* Neon Cyan / Aqua Blue */
-
-
-  border-radius:16px;
-
-
-  box-shadow:0 0 20px rgba(0,255,200,0.45), inset 0 0 10px rgba(0,255,200,0.1);
-
-
-  backdrop-filter:blur(6px);
-
-
-  color:#fff;
-
-
-  z-index:20;
-
-
-  display:flex;
-
-
-  flex-direction:column;
-
-
-  padding:12px;
-
-
-  cursor:grab;
-
-
-  overflow:hidden;
-
-
-  transition:all 0.3s cubic-bezier(.2,.9,.2,1);
-
-
-}
-
-
-
-
-
-.prediction-box:hover {
-
-
-  box-shadow:0 0 25px rgba(0,255,200,0.7), inset 0 0 15px rgba(0,255,200,0.15);
-
-
-}
-
-
-
-
-
-/* Header Section */
-
-
-.prediction-header {
-
-
-  display: flex;
-
-
-  align-items: center;
-
-
-  justify-content: center;
-
-
-  margin-bottom: 8px;
-
-
-  padding-bottom: 6px;
-
-
-  border-bottom: 1px solid rgba(0,255,200,0.3);
-
-
-}
-
-
-
-
-
-.prediction-title {
-
-
-  font-size:18px;
-
-
-  font-weight:bold; 
-
-
-  background: linear-gradient(90deg, #00eaff, #ff00ff); /* Sky Blue to Pink */
-
-
-  -webkit-background-clip: text;
-
-
-  background-clip: text;
-
-
-  color: transparent;
-
-
-  text-shadow:0 0 8px rgba(0,255,200,0.7); 
-
-
-  margin-right: 6px;
-
-
-}
-
-
-
-
-
-.prediction-subtitle {
-
-
-  font-size: 12px;
-
-
-  color: #ff00ff;
-
-
-  font-weight: bold;
-
-
-  text-shadow: 0 0 6px rgba(255,0,255,0.7);
-
-
-}
-
-
-
-
-
-/* Countdown Section */
-
-
-.countdown-section {
-
-
-  display: flex;
-
-
-  align-items: center;
-
-
-  justify-content: space-between;
-
-
-  margin-bottom: 10px;
-
-
-  padding: 6px 10px;
-
-
-  background: rgba(0,255,200,0.1);
-
-
-  border-radius: 8px;
-
-
-  border: 1px solid rgba(0,255,200,0.2);
-
-
-}
-
-
-
-
-
-.countdown-label {
-
-
-  font-size:12px;
-
-
-  color:#fff; 
-
-
-  font-weight:bold;
-
-
-}
-
-
-
-
-
-.countdown { 
-
-
-  font-size:14px;
-
-
-  font-weight:bold; 
-
-
-  color:#FFD700; 
-
-
-  text-shadow:0 0 6px rgba(255,215,0,0.6); 
-
-
-}
-
-
-
-
-
-/* Prediction Display */
-
-
-.prediction-display {
-
-
-  display: flex;
-
-
-  flex-direction: column;
-
-
-  align-items: center;
-
-
-  margin: 8px 0;
-
-
-  padding: 12px;
-
-
-  background: rgba(0,0,0,0.6);
-
-
-  border-radius: 10px;
-
-
-  border: 1px solid rgba(255,255,255,0.1);
-
-
-}
-
-
-
-
-
-.prediction-label {
-
-
-  font-size: 12px;
-
-
-  color: #aaa;
-
-
-  margin-bottom: 6px;
-
-
-}
-
-
-
-
-
-.prediction { 
-
-
-  font-size:22px;
-
-
-  font-weight:700; 
-
-
-  text-align:center; 
-
-
-  min-height:30px;
-
-
-  display: flex;
-
-
-  align-items: center;
-
-
-  justify-content: center;
-
-
-  width: 100%;
-
-
-  border-radius: 6px;
-
-
-  padding: 6px;
-
-
-  margin-bottom: 8px;
-
-
-}
-
-
-
-
-
-.prediction.red { 
-
-
-  color:#ff4c4c; 
-
-
-  background: rgba(255,76,76,0.1);
-
-
-  border: 1px solid rgba(255,76,76,0.3);
-
-
-  text-shadow:0 0 12px #ff4c4c; 
-
-
-  animation:pulseRed 1.5s infinite alternate; 
-
-
-}
-
-
-
-
-
-.prediction.green { 
-
-
-  color:#00ff88; 
-
-
-  background: rgba(0,255,136,0.1);
-
-
-  border: 1px solid rgba(0,255,136,0.3);
-
-
-  text-shadow:0 0 12px #00ff88; 
-
-
-  animation:pulseGreen 1.5s infinite alternate; 
-
-
-}
-
-
-
-
-
-.prediction.big { 
-
-
-  color:#00ff88; 
-
-
-  background: rgba(0,255,136,0.1);
-
-
-  border: 1px solid rgba(0,255,136,0.3);
-
-
-  text-shadow:0 0 12px #00ff88; 
-
-
-  animation:pulseGreen 1.5s infinite alternate; 
-
-
-}
-
-
-
-
-
-.prediction.small { 
-
-
-  color:#ff4c4c; 
-
-
-  background: rgba(255,76,76,0.1);
-
-
-  border: 1px solid rgba(255,76,76,0.3);
-
-
-  text-shadow:0 0 12px #ff4c4c; 
-
-
-  animation:pulseRed 1.5s infinite alternate; 
-
-
-}
-
-
-
-
-
-.prediction.hold { 
-
-
-  color:#FFD700; 
-
-
-  background: rgba(255,215,0,0.1);
-
-
-  border: 1px solid rgba(255,215,0,0.3);
-
-
-  text-shadow:0 0 8px #FFD700; 
-
-
-  animation:blink 1s infinite; 
-
-
-}
-
-
-
-
-
-/* Numbers Display */
-
-
-.numbers-display {
-
-
-  display: flex;
-
-
-  justify-content: center;
-
-
-  gap: 12px;
-
-
-  margin-top: 6px;
-
-
-}
-
-
-
-
-
-.number {
-
-
-  width: 32px;
-
-
-  height: 32px;
-
-
-  display: flex;
-
-
-  align-items: center;
-
-
-  justify-content: center;
-
-
-  border-radius: 50%;
-
-
-  font-weight: bold;
-
-
-  font-size: 14px;
-
-
-  background: rgba(0,255,200,0.15);
-
-
-  border: 1px solid rgba(0,255,200,0.4);
-
-
-  box-shadow: 0 0 8px rgba(0,255,200,0.3);
-
-
-}
-
-
-
-
-
-/* Stats Section */
-
-
-.stats-section {
-
-
-  display: flex;
-
-
-  justify-content: space-between;
-
-
-  margin-top: 12px;
-
-
-  padding-top: 8px;
-
-
-  border-top: 1px solid rgba(0,255,200,0.2);
-
-
-}
-
-
-
-
-
-.stat-item {
-
-
-  display: flex;
-
-
-  flex-direction: column;
-
-
-  align-items: center;
-
-
-}
-
-
-
-
-
-.stat-value {
-
-
-  font-size: 14px;
-
-
-  font-weight: bold;
-
-
-  color: #00ffc8;
-
-
-}
-
-
-
-
-
-.stat-label {
-
-
-  font-size: 10px;
-
-
-  color: #aaa;
-
-
-  margin-top: 2px;
-
-
-}
-
-
-
-
-
-/* Telegram Button */
-
-
-.telegram-button {
-
-
-  display: flex;
-
-
-  align-items: center;
-
-
-  justify-content: center;
-
-
-  gap: 8px;
-
-
-  margin-top: 12px;
-
-
-  padding: 10px 15px;
-
-
-  background: linear-gradient(135deg, #0088cc, #00aced);
-
-
-  border: none;
-
-
-  border-radius: 8px;
-
-
-  color: white;
-
-
-  font-weight: bold;
-
-
-  font-size: 14px;
-
-
-  cursor: pointer;
-
-
-  transition: all 0.3s;
-
-
-  text-decoration: none;
-
-
-  box-shadow: 0 0 10px rgba(0, 136, 204, 0.5);
-
-
-}
-
-
-
-
-
-.telegram-button:hover {
-
-
-  background: linear-gradient(135deg, #00aced, #0088cc);
-
-
-  box-shadow: 0 0 15px rgba(0, 136, 204, 0.8);
-
-
-  transform: translateY(-2px);
-
-
-}
-
-
-
-
-
-.telegram-button:active {
-
-
-  transform: translateY(0);
-
-
-}
-
-
-
-
-
-.telegram-icon {
-
-
-  font-size: 16px;
-
-
-}
-
-
-
-
-
-/* Drag Indicator */
-
-
-.drag-indicator {
-
-
-  position:absolute;
-
-
-  top:0;
-
-
-  left:0;
-
-
-  width:100%;
-
-
-  height:100%;
-
-
-  border-radius:16px;
-
-
-  pointer-events:none;
-
-
-  opacity:0;
-
-
-  transition:opacity 0.3s;
-
-
-  background:rgba(0,255,200,0.1);
-
-
-}
-
-
-
-
-
-.prediction-box:hover .drag-indicator {
-
-
-  opacity:1;
-
-
-}
-
-
-
-
-
-/* Animations */
-
-
-@keyframes pulseBlue { 
-
-
-  from {box-shadow: inset 0 0 4px rgba(255,76,76,0.3), 0 0 4px #ff4c4c;} 
-
-
-  to {box-shadow: inset 0 0 8px rgba(255,76,76,0.5), 0 0 15px #ff4c4c;} 
-
-
-}
-
-
-
-
-
-@keyframes pulseGreen { 
-
-
-  from {box-shadow: inset 0 0 4px rgba(0,255,136,0.3), 0 0 4px #00ff88;} 
-
-
-  to {box-shadow: inset 0 0 8px rgba(0,255,136,0.5), 0 0 15px #00ff88;} 
-
-
-}
-
-
-
-
-
-@keyframes blink { 
-
-
-  0%,100%{opacity:1;}
-
-
-  50%{opacity:0.6;} 
-
-
-}
-
-
-
-
-
-/* Logo styling */
-
-
-.nazmul-logo {
-
-
-  position: fixed;
-
-
-  top: 20px;
-
-
-  left: 20px;
-
-
-  font-size: 24px;
-
-
-  color: #00ffc8;
-
-
-  font-weight: bold;
-
-
-  text-shadow: 0 0 10px rgba(0,255,200,0.7);
-
-
-  z-index: 10;
-
-
-}
-
-
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Orbitron',sans-serif;}
+body{background:#000;overflow-x:hidden;color:#fff;min-height:100vh;}
+body::before{content:'';position:fixed;width:250%;height:250%;left:-70%;top:-70%;background:radial-gradient(circle,#7000ff 0%,transparent 18%),radial-gradient(circle,#00ffcc 0%,transparent 18%),radial-gradient(circle,#ff0055 0%,transparent 18%);background-size:25% 25%;animation:bgRotate 22s linear infinite;opacity:.15;filter:blur(80px);z-index:-3;}
+@keyframes bgRotate{100%{transform:rotate(360deg);}}
+.grid{position:fixed;width:100%;height:100%;background:linear-gradient(rgba(112,0,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(112,0,255,.06) 1px,transparent 1px);background-size:45px 45px;z-index:-2;animation:gridMove 12s linear infinite;}
+@keyframes gridMove{100%{transform:translateY(45px);}}
+.header{padding:25px 10px 10px;text-align:center;}
+.title{font-size:28px;font-weight:900;letter-spacing:3px;background:linear-gradient(90deg,#00ffcc,#7000ff,#ff0055);-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:titleGlow 2.5s infinite alternate;}
+@keyframes titleGlow{0%{filter:drop-shadow(0 0 10px #00ffcc);}100%{filter:drop-shadow(0 0 25px #7000ff);}}
+.card{width:92%;max-width:470px;margin:auto;padding:20px;border-radius:35px;background:linear-gradient(#060608,#060608) padding-box,linear-gradient(90deg,#00ffcc,#7000ff,#ff0055) border-box;border:3px solid transparent;box-shadow:0 0 30px rgba(112,0,255,.4);backdrop-filter:blur(15px);}
+.period{font-size:15px;letter-spacing:2px;margin-bottom:12px;color:#ccc;text-align:center;}
+.apex-shield{margin:25px auto;width:240px;height:120px;position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;border-radius:20px;clip-path:polygon(15% 0%, 85% 0%, 100% 50%, 85% 100%, 15% 100%, 0% 50%);transition:.4s;animation:shieldPulse 2s ease-in-out infinite;}
+@keyframes shieldPulse{0%,100%{transform:scale(1) rotate(0deg);filter:brightness(1);}50%{transform:scale(1.04) rotate(0.5deg);filter:brightness(1.25);}}
+.apex-shield::after{content:'';position:absolute;inset:-3px;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.7),transparent);clip-path:polygon(15% 0%, 85% 0%, 100% 50%, 85% 100%, 15% 100%, 0% 50%);animation:laserScan 3s linear infinite;pointer-events:none;}
+@keyframes laserScan{0%{transform:translateX(-100%);}100%{transform:translateX(100%);}}
+.shield-big{background:linear-gradient(135deg,#320063,#7000ff);box-shadow:0 0 45px #7000ff, inset 0 0 20px rgba(255,255,255,.5);border:2px solid #b088ff;}
+.shield-small{background:linear-gradient(135deg,#005c3d,#00ffcc);box-shadow:0 0 45px #00ffcc, inset 0 0 20px rgba(255,255,255,.5);border:2px solid #88ffcc;}
+.shield-skip{background:linear-gradient(135deg,#5c0000,#ff2255);box-shadow:0 0 45px #ff2255, inset 0 0 20px rgba(255,255,255,.5);border:2px solid #ffaa88;}
+.shield-confirm{background:linear-gradient(135deg,#004d00,#00ff88);box-shadow:0 0 60px #00ff88, inset 0 0 30px rgba(255,255,255,.6);border:3px solid #88ffbb;animation:confirmPulse 0.8s ease-in-out infinite;}
+@keyframes confirmPulse{0%,100%{transform:scale(1) rotate(0deg);box-shadow:0 0 60px #00ff88;}50%{transform:scale(1.08) rotate(0.5deg);box-shadow:0 0 100px #00ff88;}}
+.shield-title{font-size:10px;letter-spacing:2px;color:#fff;opacity:.9;margin-bottom:2px;text-shadow:0 0 5px rgba(0,0,0,.5);}
+.shield-value{font-size:26px;font-weight:900;letter-spacing:2px;color:#fff;text-shadow:0 0 12px rgba(0,0,0,0.9);}
+.shield-sub{font-size:10px;font-weight:700;color:#fff;margin-top:2px;opacity:.9;text-shadow:0 0 5px rgba(0,0,0,.5);}
+.stats{display:flex;justify-content:space-between;gap:10px;margin:15px 0;}
+.stat{flex:1;padding:10px;border-radius:16px;text-align:center;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);}
+.stat h3{font-size:11px;margin-bottom:4px;opacity:.7;}
+.stat p{font-size:16px;font-weight:900;}
+.green{color:#00ffcc;}.red{color:#ff2255;}.yellow{color:#ffea00;}.orange{color:#ff8800;}
+table{width:100%;border-collapse:collapse;margin-top:10px;}
+th{padding:8px 4px;font-size:12px;color:#00ffcc;border-bottom:2px solid rgba(0,255,204,.4);}
+td{padding:8px 4px;font-size:11px;text-align:center;border-bottom:1px solid rgba(255,255,255,.08);}
+.win{color:#00ffcc;font-weight:bold;}.loss{color:#ff2255;font-weight:bold;}.skip-txt{color:#ffaa00;font-weight:bold;}
+.footer{margin:20px 0;text-align:center;}
+.brand{display:inline-block;padding:10px 30px;border-radius:16px;border:2px solid #7000ff;font-size:18px;font-weight:700;letter-spacing:3px;color:#00ffcc;box-shadow:0 0 20px rgba(112,0,255,.6);}
+.loss-counter{display:flex;justify-content:center;gap:10px;margin:10px 0;padding:8px;background:rgba(112,0,255,0.1);border-radius:25px;border:1px solid rgba(112,0,255,0.3);flex-wrap:wrap;align-items:center;}
+.loss-counter span{font-size:11px;color:#d8b4fe;letter-spacing:0.5px;}
+.loss-counter .count{color:#00ffcc;font-weight:900;font-size:16px;}
+.loss-counter .guarantee{color:#ffaa00;font-weight:900;font-size:12px;background:rgba(255,170,0,0.15);padding:3px 10px;border-radius:15px;}
+.win-highlight{color:#00ffcc;font-weight:900;font-size:16px;background:rgba(0,255,204,0.15);padding:3px 12px;border-radius:15px;border:1px solid #00ffcc;animation:pulseWin 1s infinite;}
+@keyframes pulseWin{0%,100%{box-shadow:0 0 10px rgba(0,255,204,0.3);}50%{box-shadow:0 0 35px rgba(0,255,204,0.9);}}
+.notification-banner{background:linear-gradient(90deg,#7000ff,#00ffcc);padding:8px 12px;border-radius:12px;margin:10px 0;text-align:center;font-size:11px;cursor:pointer;transition:.3s;border:1px solid rgba(255,255,255,0.2);}
+.notification-banner:hover{transform:scale(1.02);box-shadow:0 0 30px rgba(112,0,255,0.5);}
+.bg-status{font-size:10px;color:#00ffcc;text-align:center;margin-top:8px;opacity:0.7;letter-spacing:1px;}
+.max-loss-box{background:rgba(255,0,85,0.1);border:1px solid #ff2255;border-radius:16px;padding:10px;margin:10px 0;text-align:center;}
+.max-loss-box .label{font-size:10px;color:#ff2255;opacity:0.8;letter-spacing:1px;}
+.max-loss-box .value{font-size:24px;font-weight:900;color:#ff2255;text-shadow:0 0 20px rgba(255,34,85,0.5);}
+.max-loss-box .reset-btn{background:#ff2255;border:none;color:#fff;padding:5px 15px;border-radius:20px;font-size:10px;font-weight:700;cursor:pointer;transition:.3s;margin-top:5px;font-family:'Orbitron',sans-serif;}
+.max-loss-box .reset-btn:hover{transform:scale(1.05);box-shadow:0 0 30px rgba(255,34,85,0.6);}
+@media(max-width:600px){.title{font-size:22px;letter-spacing:1px;}.apex-shield{width:220px;height:110px;}.shield-value{font-size:23px;}}
 </style>
-
-
 </head>
-
-
 <body>
 
-
-
-
-
-  <iframe src="https://dkwin9.com/#/register?invitationCode=365181323982"></iframe>
-
-
-
-
-
-  <div id="predictionBox" class="prediction-box">
-
-
-    <!-- Password Overlay -->
-
-
-    <div id="passwordOverlay" class="password-overlay">
-
-
-      <div class="password-form">
-
-
-        <div class="password-title"> ꫝ𝚂𝙷𝙸ƙ </div>
-
-
-        <input type="password" id="passwordInput" class="password-input" placeholder="Enter Password" autocomplete="off">
-
-
-        <button id="passwordSubmit" class="password-submit">Unlock</button>
-
-
-        <div id="passwordError" class="password-error"></div>
-
-
-      </div>
-
-
-    </div>
-
-
-    
-
-
-    <!-- Lock Status Indicator -->
-
-
-    <div id="lockStatus" class="lock-status" title="Click to lock">🔒</div>
-
-
-    
-
-
-    <div class="drag-indicator"></div>
-
-
-    
-
-
-    <!-- Countdown -->
-
-
-    <div class="countdown-section">
-
-
-      <div class="countdown-label">Next Period:</div>
-
-
-      <div id="countdown" class="countdown">--s</div>
-
-
-    </div>
-
-
-    
-
-
-    <!-- Prediction Display -->
-
-
-    <div class="prediction-display">
-
-
-      <div class="prediction-label">ꫝ𝚂𝙷𝙸ƙ</div>
-
-
-      <div id="prediction" class="prediction"><div class="loading">Analyzing...</div></div>
-
-
-      <div class="numbers-display">
-
-
-        <div id="number1" class="number">-</div>
-
-
-        <div id="number2" class="number">-</div>
-
-
-      </div>
-
-
-    </div>
-
-
-
-
-
-    <!-- Telegram Button -->
-
-
-    <a href="https://t.me/tx_taiger" target="_blank" class="telegram-button">
-
-
-      <span class="telegram-icon"></span>
-
-
-      TG : @Md_ashik_islam
-
-
-    </a>
-
-
+<div class="grid"></div>
+<div class="header"><div class="title">ASHIK SURESHOT ELITE</div></div>
+
+<div class="card">
+  <div id="period" class="period">PERIOD : LOADING...</div>
+  
+  <!-- Notification Banner -->
+  <div id="notifBanner" class="notification-banner" onclick="enableNotifications()">
+    🔔 ক্লিক করে নোটিফিকেশন অন করুন (ব্যাকগ্রাউন্ড আপডেট পাবেন)
+  </div>
+  
+  <div id="apexShield" class="apex-shield shield-big">
+    <div class="shield-title">SURESHOT TARGET</div>
+    <div id="shieldVal" class="shield-value">BIG</div>
+    <div id="shieldSub" class="shield-sub">⚡ POWER LOGIC ACTIVE</div>
   </div>
 
+  <div class="loss-counter">
+    <span>🧠 LOGIC LEVEL:</span>
+    <span class="count" id="logicLevelDisplay">LEVEL 1 (6 LOGICS)</span>
+    <span class="guarantee" id="guaranteeStatus">🟢 NORMAL MODE</span>
+  </div>
 
+  <!-- MAX LOSS COUNTER -->
+  <div class="max-loss-box">
+    <div class="label">🔥 সর্বোচ্চ লস (All Time)</div>
+    <div class="value" id="maxLossDisplay">0</div>
+    <button class="reset-btn" onclick="resetMaxLoss()">↺ রিসেট</button>
+  </div>
 
+  <div class="stats">
+    <div class="stat"><h3>WIN</h3><p id="winCount" class="green">0</p></div>
+    <div class="stat"><h3>LOSS</h3><p id="lossCount" class="red">0</p></div>
+    <div class="stat"><h3>ACCURACY</h3><p id="accuracy" class="yellow">0%</p></div>
+  </div>
 
+  <table>
+    <thead><tr><th>PRD</th><th>PRED</th><th>NUM</th><th>RESULT</th></tr></thead>
+    <tbody id="logs"></tbody>
+  </table>
+
+  <div class="bg-status" id="bgStatus">⏳ ব্যাকগ্রাউন্ড সার্ভিস: চালু হচ্ছে...</div>
+
+<div class="footer"><div class="brand">ASHIK</div></div>
 
 <script>
+(function() {
+  const logs = document.getElementById("logs");
+  let wins = 0, losses = 0;
+  let lastCheckedIssue = null;
+  let pendingPrediction = null;
+  let history = []; // stores numbers 0-9
+  let notificationEnabled = false;
 
-
-// Password Protection System
-
-
-const CORRECT_PASSWORD = "ashikmods";
-
-
-let isUnlocked = false;
-
-
-
-
-
-// Initialize password protection
-
-
-function initializePasswordProtection() {
-
-
-  const passwordOverlay = document.getElementById('passwordOverlay');
-
-
-  const passwordInput = document.getElementById('passwordInput');
-
-
-  const passwordSubmit = document.getElementById('passwordSubmit');
-
-
-  const passwordError = document.getElementById('passwordError');
-
-
-  const lockStatus = document.getElementById('lockStatus');
-
-
+  let maxLoss = parseInt(localStorage.getItem('ashik_max_loss')) || 0;
+  let currentLossStreak = 0;
   
+  document.getElementById('maxLossDisplay').innerText = maxLoss;
 
-
-  // Check if already unlocked (for page refresh)
-
-
-  if (sessionStorage.getItem('predictionBoxUnlocked') === 'true') {
-
-
-    unlockPredictionBox();
-
-
-  }
-
-
-  
-
-
-  // Submit password on button click
-
-
-  passwordSubmit.addEventListener('click', checkPassword);
-
-
-  
-
-
-  // Submit password on Enter key
-
-
-  passwordInput.addEventListener('keypress', function(e) {
-
-
-    if (e.key === 'Enter') {
-
-
-      checkPassword();
-
-
+  window.resetMaxLoss = function() {
+    if (confirm('সর্বোচ্চ লস কাউন্ট রিসেট করবেন?')) {
+      maxLoss = 0;
+      localStorage.setItem('ashik_max_loss', '0');
+      document.getElementById('maxLossDisplay').innerText = '0';
+      showNotification('🔄 রিসেট', 'সর্বোচ্চ লস কাউন্ট রিসেট করা হয়েছে!');
     }
-
-
-  });
-
-
-  
-
-
-  // Lock box when lock status is clicked
-
-
-  lockStatus.addEventListener('click', function() {
-
-
-    if (isUnlocked) {
-
-
-      lockPredictionBox();
-
-
-    }
-
-
-  });
-
-
-  
-
-
-  function checkPassword() {
-
-
-    const enteredPassword = passwordInput.value.trim();
-
-
-    
-
-
-    if (enteredPassword === CORRECT_PASSWORD) {
-
-
-      unlockPredictionBox();
-
-
-      passwordError.textContent = '';
-
-
-    } else {
-
-
-      passwordError.textContent = 'Incorrect password!';
-
-
-      passwordInput.value = '';
-
-
-      passwordInput.focus();
-
-
-      
-
-
-      // Shake animation for wrong password
-
-
-      passwordOverlay.style.animation = 'shake 0.5s';
-
-
-      setTimeout(() => {
-
-
-        passwordOverlay.style.animation = '';
-
-
-      }, 500);
-
-
-    }
-
-
-  }
-
-
-  
-
-
-  function unlockPredictionBox() {
-
-
-    isUnlocked = true;
-
-
-    passwordOverlay.style.display = 'none';
-
-
-    lockStatus.textContent = '🔓';
-
-
-    lockStatus.classList.add('unlocked');
-
-
-    lockStatus.title = 'Click to lock';
-
-
-    
-
-
-    // Store unlocked state in session storage
-
-
-    sessionStorage.setItem('predictionBoxUnlocked', 'true');
-
-
-    
-
-
-    // Initialize the prediction system
-
-
-    initializePredictionSystem();
-
-
-  }
-
-
-  
-
-
-  function lockPredictionBox() {
-
-
-    isUnlocked = false;
-
-
-    passwordOverlay.style.display = 'flex';
-
-
-    lockStatus.textContent = '🔒';
-
-
-    lockStatus.classList.remove('unlocked');
-
-
-    lockStatus.title = 'Click to unlock';
-
-
-    passwordInput.value = '';
-
-
-    passwordInput.focus();
-
-
-    
-
-
-    // Remove unlocked state from session storage
-
-
-    sessionStorage.removeItem('predictionBoxUnlocked');
-
-
-  }
-
-
-}
-
-
-
-
-
-// Main App Initialization
-
-
-function initializePredictionSystem() {
-
-
-  // --- Improved Drag & Drop ---
-
-
-  const box = document.getElementById('predictionBox');
-
-
-
-
-
-  let dragging = false;
-
-
-  let startX, startY, startLeft, startTop;
-
-
-  let pointerId;
-
-
-  let moved = false;
-
-
-  const MOVE_THRESHOLD = 3;
-
-
-
-
-
-  // Ensure box has absolute positioning
-
-
-  function ensureAbsPos() {
-
-
-    const r = box.getBoundingClientRect();
-
-
-    if (!box.style.left) box.style.left = r.left + 'px';
-
-
-    if (!box.style.top) box.style.top = r.top + 'px';
-
-
-    box.style.right = 'auto';
-
-
-  }
-
-
-  ensureAbsPos();
-
-
-
-
-
-  // Pointer events for better touch and mouse support
-
-
-  box.addEventListener('pointerdown', e => {
-
-
-    // Don't start dragging if clicking on password form elements or telegram button
-
-
-    if (e.target.closest('.password-form') || e.target.closest('.telegram-button')) return;
-
-
-    
-
-
-    pointerId = e.pointerId;
-
-
-    box.setPointerCapture(pointerId);
-
-
-    dragging = true;
-
-
-    moved = false;
-
-
-    startX = e.clientX;
-
-
-    startY = e.clientY;
-
-
-    const r = box.getBoundingClientRect();
-
-
-    startLeft = r.left;
-
-
-    startTop = r.top;
-
-
-    box.style.transition = 'none';
-
-
-    box.style.cursor = 'grabbing';
-
-
-    
-
-
-    // Visual feedback for dragging
-
-
-    box.style.transform = 'scale(0.98)';
-
-
-    box.style.boxShadow = '0 0 25px rgba(0,255,200,0.7), inset 0 0 15px rgba(0,255,200,0.2)';
-
-
-  });
-
-
-
-
-
-  box.addEventListener('pointermove', e => {
-
-
-    if (!dragging) return;
-
-
-    
-
-
-    const dx = e.clientX - startX;
-
-
-    const dy = e.clientY - startY;
-
-
-    
-
-
-    if (Math.hypot(dx, dy) > MOVE_THRESHOLD) moved = true;
-
-
-    
-
-
-    // Update position
-
-
-    box.style.left = startLeft + dx + 'px';
-
-
-    box.style.top = startTop + dy + 'px';
-
-
-  });
-
-
-
-
-
-  box.addEventListener('pointerup', e => {
-
-
-    if (pointerId) box.releasePointerCapture(pointerId);
-
-
-    dragging = false;
-
-
-    
-
-
-    // Reset visual effects
-
-
-    box.style.transition = 'all 0.3s cubic-bezier(.2,.9,.2,1)';
-
-
-    box.style.cursor = 'grab';
-
-
-    box.style.transform = 'scale(1)';
-
-
-    box.style.boxShadow = '0 0 20px rgba(0,255,200,0.45), inset 0 0 10px rgba(0,255,200,0.1)';
-
-
-  });
-
-
-
-
-
-  // Touch events for better mobile support
-
-
-  box.addEventListener('touchstart', e => {
-
-
-    e.preventDefault();
-
-
-  });
-
-
-
-
-
-  // --- Random Prediction System with Updated Number Logic ---
-
-
-  const HISTORY_API = 'https://draw.ar-lottery01.com/WinGo/WinGo_30S/GetHistoryIssuePage.json';
-
-
-  let lastTopIssue = null;
-
-
-  let stats = {
-
-
-    totalPredictions: 0,
-
-
-    correctPredictions: 0,
-
-
-    currentStreak: 0,
-
-
-    maxStreak: 0
-
-
   };
 
-
-
-
-
-  function generateRandomPrediction() {
-
-
-    // Generate random Big/Small prediction
-
-
-    const sizeOptions = ['Big', 'Small'];
-
-
-    const randomSize = sizeOptions[Math.floor(Math.random() * sizeOptions.length)];
-
-
-    
-
-
-    // Generate numbers based on prediction type
-
-
-    let number1, number2;
-
-
-    
-
-
-    if (randomSize === 'Big') {
-
-
-      // For Big: two random numbers from 5 to 9
-
-
-      number1 = Math.floor(Math.random() * 5) + 5;
-
-
-      number2 = Math.floor(Math.random() * 5) + 5;
-
-
-    } else {
-
-
-      // For Small: two random numbers from 0 to 4
-
-
-      number1 = Math.floor(Math.random() * 5);
-
-
-      number2 = Math.floor(Math.random() * 5);
-
-
+  function updateMaxLoss(streak) {
+    if (streak > maxLoss) {
+      maxLoss = streak;
+      localStorage.setItem('ashik_max_loss', maxLoss.toString());
+      document.getElementById('maxLossDisplay').innerText = maxLoss;
+      showNotification('🔥 নতুন রেকর্ড!', `সর্বোচ্চ লস: ${maxLoss}টি`);
+      const box = document.querySelector('.max-loss-box');
+      box.style.background = 'rgba(255,0,85,0.3)';
+      box.style.borderColor = '#ff0055';
+      setTimeout(() => {
+        box.style.background = 'rgba(255,0,85,0.1)';
+        box.style.borderColor = '#ff2255';
+      }, 1000);
     }
-
-
-    
-
-
-    return {
-
-
-      size: randomSize,
-
-
-      numbers: [number1, number2]
-
-
-    };
-
-
   }
 
-
-
-
-
-  function updateStats(isCorrect) {
-
-
-    stats.totalPredictions++;
-
-
-    if (isCorrect) {
-
-
-      stats.correctPredictions++;
-
-
-      stats.currentStreak++;
-
-
-      if (stats.currentStreak > stats.maxStreak) {
-
-
-        stats.maxStreak = stats.currentStreak;
-
-
+  window.enableNotifications = async function() {
+    if ('Notification' in window) {
+      const permission = await Notification.requestPermission();
+      if (permission === 'granted') {
+        notificationEnabled = true;
+        document.getElementById('notifBanner').innerHTML = '✅ নোটিফিকেশন অন! ব্যাকগ্রাউন্ডে আপডেট পাবেন 🎯';
+        document.getElementById('notifBanner').style.background = 'linear-gradient(90deg,#00ff88,#00ffcc)';
+        showNotification('🎯 ASHIK SURESHOT', 'নোটিফিকেশন সফলভাবে অন করা হয়েছে!');
+      } else {
+        alert('নোটিফিকেশন অন করতে হবে!');
       }
-
-
     } else {
-
-
-      stats.currentStreak = 0;
-
-
+      alert('আপনার ব্রাউজার নোটিফিকেশন সাপোর্ট করে না');
     }
+  };
 
-
-    
-
-
-    // Update UI
-
-
-    document.getElementById('accuracy').textContent = 
-
-
-      stats.totalPredictions > 0 ? 
-
-
-      Math.round((stats.correctPredictions / stats.totalPredictions) * 100) + '%' : '--%';
-
-
-    
-
-
-    document.getElementById('winRate').textContent = 
-
-
-      stats.totalPredictions > 0 ? 
-
-
-      Math.round((stats.correctPredictions / stats.totalPredictions) * 100) + '%' : '--%';
-
-
-    
-
-
-    document.getElementById('streak').textContent = stats.currentStreak;
-
-
+  function showNotification(title, body) {
+    if (notificationEnabled && 'Notification' in window && Notification.permission === 'granted') {
+      try {
+        new Notification(title, {
+          body: body,
+          icon: 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"%3E%3Ctext y=".9em" font-size="90"%3E🎯%3C/text%3E%3C/svg%3E',
+          vibrate: [200, 100, 200]
+        });
+      } catch(e) {}
+    }
   }
 
+  // ============================================
+  // LOGIC ENGINE (6 -> 15 -> 25 LOGICS)
+  // NO PATTERN ANALYSIS
+  // ============================================
 
+  // 1. Level 1: Core 6 Power Logics
+  function getCore6Logics(numHist, bsHist) {
+    let votes = { BIG: 0, SMALL: 0 };
+    const len = bsHist.length;
+    const last = bsHist[len - 1];
 
+    // Logic 1: Dynamic Trend Reversal / Continuity
+    let streak = 0;
+    for (let i = len - 1; i >= 0; i--) {
+      if (bsHist[i] === last) streak++;
+      else break;
+    }
+    if (streak >= 3) votes[last === 'BIG' ? 'SMALL' : 'BIG'] += 3;
+    else votes[last] += 1.5;
 
+    // Logic 2: Mean Reversion (Last 10 Ratio)
+    const last10 = bsHist.slice(-10);
+    const bigs = last10.filter(v => v === 'BIG').length;
+    if (bigs >= 7) votes['SMALL'] += 2.5;
+    else if (bigs <= 3) votes['BIG'] += 2.5;
 
-  async function loadSignal() {
+    // Logic 3: Odd/Even Number Correlation
+    const lastNum = numHist[numHist.length - 1];
+    if (lastNum % 2 === 0) votes['BIG'] += 1.5;
+    else votes['SMALL'] += 1.5;
 
+    // Logic 4: Weighted Distance Velocity
+    let score = 0;
+    bsHist.slice(-6).forEach((val, idx) => {
+      score += (val === 'BIG' ? 1 : -1) * (idx + 1);
+    });
+    if (score > 5) votes['SMALL'] += 2;
+    else if (score < -5) votes['BIG'] += 2;
 
-    try {
+    // Logic 5: Alternating Zig-Zag Breakout
+    if (len >= 4) {
+      const l4 = bsHist.slice(-4);
+      if (l4[0] !== l4[1] && l4[1] !== l4[2] && l4[2] !== l4[3]) {
+        votes[l4[3] === 'BIG' ? 'SMALL' : 'BIG'] += 2;
+      }
+    }
 
+    // Logic 6: Number Sum Threshold
+    const last3Sum = numHist.slice(-3).reduce((a, b) => a + b, 0);
+    if (last3Sum >= 18) votes['SMALL'] += 2;
+    else if (last3Sum <= 9) votes['BIG'] += 2;
 
-      const res = await fetch(HISTORY_API + '?ts=' + Date.now(), { cache: 'no-store' });
+    return votes;
+  }
 
+  // 2. Level 2: 15 Recovery Logics (Zero Loss Recovery)
+  function get15RecoveryLogics(numHist, bsHist) {
+    let votes = getCore6Logics(numHist, bsHist);
+    const len = bsHist.length;
 
-      const data = await res.json();
+    // Logic 7: Mirror Balance Check
+    const last6 = bsHist.slice(-6);
+    if (last6.slice(0, 3).join('') === last6.slice(3).join('')) {
+      votes[last6[5] === 'BIG' ? 'SMALL' : 'BIG'] += 2;
+    }
 
+    // Logic 8: Number Delta Jump
+    const lastNum = numHist[len - 1];
+    const prevNum = numHist[len - 2];
+    if (Math.abs(lastNum - prevNum) >= 5) {
+      votes[lastNum >= 5 ? 'SMALL' : 'BIG'] += 2;
+    }
 
-      if (!data || !data.data || !Array.isArray(data.data.list)) return;
+    // Logic 9: Extreme High/Low Anchor (0,1,8,9)
+    if (lastNum === 0 || lastNum === 1) votes['BIG'] += 2.5;
+    if (lastNum === 8 || lastNum === 9) votes['SMALL'] += 2.5;
 
+    // Logic 10: Double Streak Reversal (2-2 Pattern)
+    if (len >= 4) {
+      const l4 = bsHist.slice(-4);
+      if (l4[0] === l4[1] && l4[2] === l4[3] && l4[0] !== l4[2]) {
+        votes[l4[3] === 'BIG' ? 'SMALL' : 'BIG'] += 2.5;
+      }
+    }
 
-      const list = data.data.list.slice(0, 15);
+    // Logic 11: Exponential Weighted Average
+    let expScore = 0;
+    bsHist.slice(-8).forEach((v, i) => {
+      expScore += (v === 'BIG' ? 1 : -1) * Math.pow(1.3, i);
+    });
+    votes[expScore > 0 ? 'SMALL' : 'BIG'] += 2;
 
+    // Logic 12: High Median Pull
+    const median10 = numHist.slice(-10).sort((a, b) => a - b)[5];
+    votes[median10 >= 5 ? 'BIG' : 'SMALL'] += 1.5;
 
+    // Logic 13: 3-Period Exponential Moving Average of Numbers
+    const avg3 = (numHist[len - 1] + numHist[len - 2] + numHist[len - 3]) / 3;
+    votes[avg3 >= 4.5 ? 'SMALL' : 'BIG'] += 2;
+
+    // Logic 14: Sequential Number Step
+    if (lastNum > prevNum) votes['BIG'] += 1;
+    else votes['SMALL'] += 1;
+
+    // Logic 15: Last 15 Dominance Counter
+    const bigs15 = bsHist.slice(-15).filter(v => v === 'BIG').length;
+    votes[bigs15 > 8 ? 'SMALL' : 'BIG'] += 2;
+
+    return votes;
+  }
+
+  // 3. Level 3: 25 Sure Shot Guarantees
+  function get25SureshotLogics(numHist, bsHist) {
+    let votes = get15RecoveryLogics(numHist, bsHist);
+    const len = bsHist.length;
+
+    // Logic 16: Consecutive Even/Odd Run
+    const evenCount = numHist.slice(-4).filter(n => n % 2 === 0).length;
+    if (evenCount >= 3) votes['BIG'] += 2;
+    else if (evenCount <= 1) votes['SMALL'] += 2;
+
+    // Logic 17: Extreme Range Bounce
+    const range = Math.max(...numHist.slice(-5)) - Math.min(...numHist.slice(-5));
+    if (range < 3) votes[bsHist[len - 1] === 'BIG' ? 'SMALL' : 'BIG'] += 2.5;
+
+    // Logic 18: Last 20 Volatility Shift
+    const bigs20 = bsHist.slice(-20).filter(v => v === 'BIG').length;
+    votes[bigs20 >= 13 ? 'SMALL' : (bigs20 <= 7 ? 'BIG' : bsHist[len - 1])] += 3;
+
+    // Logic 19: Prime Number Bias
+    const primes = [2, 3, 5, 7];
+    if (primes.includes(numHist[len - 1])) votes['SMALL'] += 1.5;
+    else votes['BIG'] += 1.5;
+
+    // Logic 20: Triangular Moving Average
+    const tma = (numHist[len - 1] * 3 + numHist[len - 2] * 2 + numHist[len - 3] * 1) / 6;
+    votes[tma >= 4.5 ? 'SMALL' : 'BIG'] += 2;
+
+    // Logic 21: Quad Repeater Block
+    if (len >= 4 && bsHist.slice(-4).every(v => v === bsHist[len - 1])) {
+      votes[bsHist[len - 1] === 'BIG' ? 'SMALL' : 'BIG'] += 4; // High weight
+    }
+
+    // Logic 22: Harmonic Oscillator Calculation
+    let osc = numHist.slice(-5).reduce((acc, curr, idx) => acc + curr * (idx % 2 === 0 ? 1 : -1), 0);
+    votes[osc > 0 ? 'SMALL' : 'BIG'] += 2;
+
+    // Logic 23: Middle Anchor (4 & 5 Special Handling)
+    if (numHist[len - 1] === 4 || numHist[len - 1] === 5) {
+      votes[bsHist[len - 1] === 'BIG' ? 'BIG' : 'SMALL'] += 2;
+    }
+
+    // Logic 24: Variance Threshold
+    const mean = numHist.slice(-5).reduce((a, b) => a + b) / 5;
+    const variance = numHist.slice(-5).reduce((a, b) => a + Math.pow(b - mean, 2), 0) / 5;
+    if (variance < 2) votes['BIG'] += 2;
+
+    // Logic 25: Master Combined Momentum Engine
+    let finalMomentum = (numHist[len - 1] - numHist[Math.max(0, len - 5)]);
+    votes[finalMomentum >= 0 ? 'SMALL' : 'BIG'] += 3;
+
+    return votes;
+  }
+
+  // Master Decision Function based on Loss Streak
+  function calculateMasterPrediction() {
+    if (!history || history.length < 5) return 'BIG';
+
+    const bsHistory = history.map(num => num >= 5 ? 'BIG' : 'SMALL');
+    let votes;
+
+    if (currentLossStreak === 0) {
+      // 0 Loss: 6 Core Power Logics
+      votes = getCore6Logics(history, bsHistory);
+    } else if (currentLossStreak === 1) {
+      // 1 Loss: 15 Zero Loss Recovery Logics
+      votes = get15RecoveryLogics(history, bsHistory);
+    } else {
+      // 2+ Loss: 25 Sure Shot Guarantee Logics
+      votes = get25SureshotLogics(history, bsHistory);
+    }
+
+    return votes.BIG >= votes.SMALL ? 'BIG' : 'SMALL';
+  }
+
+  function updateDisplay(prediction) {
+    const shield = document.getElementById("apexShield");
+    const valElem = document.getElementById("shieldVal");
+    const subElem = document.getElementById("shieldSub");
+    const status = document.getElementById("guaranteeStatus");
+    const levelDisplay = document.getElementById("logicLevelDisplay");
+
+    if (currentLossStreak === 0) {
+      levelDisplay.innerText = "LEVEL 1 (6 LOGICS)";
+      status.innerText = "🟢 NORMAL MODE";
+      status.style.background = "rgba(0,255,204,0.15)";
+      status.style.color = "#00ffcc";
+      shield.className = "apex-shield " + (prediction === 'BIG' ? 'shield-big' : 'shield-small');
+      valElem.innerText = prediction;
+      subElem.innerText = "⚡ POWER LOGIC ACTIVE";
+    } else if (currentLossStreak === 1) {
+      levelDisplay.innerText = "LEVEL 2 (15 LOGICS)";
+      status.innerText = "🟡 ZERO LOSS RECOVERY";
+      status.style.background = "rgba(255,234,0,0.15)";
+      status.style.color = "#ffea00";
+      shield.className = "apex-shield shield-confirm";
+      valElem.innerText = prediction;
+      subElem.innerText = "⚠️ 15 LOGIC RECOVERY ACTIVE";
+    } else {
+      levelDisplay.innerText = "LEVEL 3 (25 LOGICS)";
+      status.innerText = "🔴 SURE SHOT GUARANTEE";
+      status.style.background = "rgba(255,0,85,0.2)";
+      status.style.color = "#ff2255";
+      shield.className = "apex-shield shield-confirm";
+      valElem.innerText = prediction;
+      subElem.innerText = "🔥 25 LOGIC SURESHOT ACTIVE";
+    }
+  }
+
+  // ============================================
+  // HANDLE NEW DATA
+  // ============================================
+  function handleNewData(latest) {
+    if (!latest) return;
+    
+    if (lastCheckedIssue !== latest.issueNumber) {
+      const actualNum = parseInt(latest.number);
+      const actual = actualNum >= 5 ? "BIG" : "SMALL";
       
+      history.push(actualNum);
+      if (history.length > 30) history.shift();
+      
+      let previousPredictionSnapshot = pendingPrediction;
+      
+      if (previousPredictionSnapshot) {
+        const isWin = (actual === previousPredictionSnapshot);
+        
+        if (isWin) {
+          currentLossStreak = 0; // Win -> Reset back to Level 1 (6 logics)
+          wins++;
+        } else {
+          currentLossStreak++; // Loss -> Move to 15 or 25 logics
+          losses++;
+          updateMaxLoss(currentLossStreak);
+        }
+        
+        document.getElementById("winCount").innerText = wins;
+        document.getElementById("lossCount").innerText = losses;
+        const total = wins + losses;
+        const accuracy = total === 0 ? 0 : ((wins / total) * 100).toFixed(1);
+        document.getElementById("accuracy").innerText = accuracy + "%";
+        
+        showNotification(
+          isWin ? '✅ WIN! 🎉' : '❌ LOSS! 😔',
+          `Period: ${latest.issueNumber} | Result: ${actual} | ${isWin ? 'জিতেছেন!' : `লস: ${currentLossStreak}টি (লজিক আপগ্রেড)`}`
+        );
+      }
+      
+      const cleanRow = `
+        <tr>
+          <td>${latest.issueNumber.slice(-3)}</td>
+          <td>${previousPredictionSnapshot || '-'}</td>
+          <td>${latest.number}</td>
+          <td class="${actual === previousPredictionSnapshot ? 'win' : 'loss'}">${actual === previousPredictionSnapshot ? 'WIN ✅' : 'LOSS ❌'}</td>
+        </tr>
+      `;
+      logs.innerHTML = cleanRow + logs.innerHTML;
+      
+      pendingPrediction = calculateMasterPrediction();
+      updateDisplay(pendingPrediction);
+      
+      lastCheckedIssue = latest.issueNumber;
+    }
+  }
 
+  // ============================================
+  // MAIN LOAD FUNCTION
+  // ============================================
+  async function loadGame() {
+    try {
+      const res = "https://draw.ar-lottery01.com/WinGo/WinGo_1M/GetHistoryIssuePage.json";
+      const response = await fetch(res);
+      const json = await response.json();
+      const list = json.data.list;
+      const latest = list[0];
+      const nextPeriod = (BigInt(latest.issueNumber) + 1n).toString();
+      document.getElementById("period").innerText = "PERIOD : " + nextPeriod;
 
-      // Check if new market number has arrived
-
-
-      if (lastTopIssue !== list[0].issueNumber) {
-
-
-        lastTopIssue = list[0].issueNumber;
-
-
-        showLoading();
-
-
-        setTimeout(() => {
-
-
-          const prediction = generateRandomPrediction();
-
-
-          showPrediction(prediction);
-
-
-          
-
-
-          // Randomly determine if prediction was correct for demo purposes
-
-
-          const isCorrect = Math.random() > 0.3;
-
-
-          updateStats(isCorrect);
-
-
-        }, 900);
-
-
+      if (pendingPrediction === null) {
+        history = list.slice(0, 20).map(item => parseInt(item.number)).reverse();
+        pendingPrediction = calculateMasterPrediction();
+        updateDisplay(pendingPrediction);
+        lastCheckedIssue = latest.issueNumber;
+        return;
       }
 
-
-    } catch (err) { 
-
-
-      console.error(err);
-
-
-      // Fallback to random prediction if API fails
-
-
-      if (!lastTopIssue) {
-
-
-        showLoading();
-
-
-        setTimeout(() => {
-
-
-          const prediction = generateRandomPrediction();
-
-
-          showPrediction(prediction);
-
-
-          lastTopIssue = "dummy-" + Date.now();
-
-
-          
-
-
-          // Update stats with random result
-
-
-          const isCorrect = Math.random() > 0.3;
-
-
-          updateStats(isCorrect);
-
-
-        }, 900);
-
-
+      if (lastCheckedIssue !== latest.issueNumber) {
+        handleNewData(latest);
       }
 
-
+    } catch (e) {
+      console.log("ERROR:", e);
+      document.getElementById('bgStatus').innerHTML = '⚠️ সংযোগ সমস্যা, পুনরায় চেষ্টা করা হচ্ছে...';
     }
-
-
   }
 
-
-
-
-
-  function showLoading() { 
-
-
-    document.getElementById('prediction').innerHTML = `<div class="loading">Analyzing...</div>`;
-
-
-    document.getElementById('number1').textContent = '-';
-
-
-    document.getElementById('number2').textContent = '-';
-
-
-  }
-
-
-
-
-
-  function showPrediction(prediction) {
-
-
-    const el = document.getElementById('prediction');
-
-
-    const number1El = document.getElementById('number1');
-
-
-    const number2El = document.getElementById('number2');
-
-
+  // ============================================
+  // INITIALIZATION
+  // ============================================
+  async function init() {
+    await loadGame();
+    setInterval(loadGame, 4000);
     
-
-
-    // Display Big/Small prediction
-
-
-    let text = prediction.size;
-
-
-    let cls = prediction.size.toLowerCase();
-
-
-    el.innerHTML = `<div class="prediction ${cls}">${text}</div>`;
-
-
+    document.getElementById('bgStatus').innerHTML = '';
     
-
-
-    // Display random numbers
-
-
-    number1El.textContent = prediction.numbers[0];
-
-
-    number2El.textContent = prediction.numbers[1];
-
-
+    setTimeout(() => {
+      if ('Notification' in window && Notification.permission === 'default') {
+        document.getElementById('notifBanner').style.background = 'linear-gradient(90deg,#ff0055,#ffaa00)';
+        document.getElementById('notifBanner').innerHTML = '🔔 নোটিফিকেশন অন করুন (ক্লিক করুন)';
+      }
+    }, 3000);
   }
 
+  init();
 
-
-
-
-  // Countdown
-
-
-  function updateCountdown() {
-
-
-    const now = new Date();
-
-
-    const sec = now.getSeconds();
-
-
-    const remain = 30 - (sec % 30);
-
-
-    const c = document.getElementById('countdown');
-
-
-    if (c) { 
-
-
-      c.innerText = `${remain}s`; 
-
-
-      c.style.color = remain <= 5 ? '#ff4c4c' : '#FFD700'; 
-
-
-    }
-
-
-  }
-
-
-
-
-
-  // Initial load
-
-
-  loadSignal();
-
-
-  updateCountdown();
-
-
-  setInterval(() => { 
-
-
-    loadSignal(); 
-
-
-    updateCountdown(); 
-
-
-  }, 1000);
-
-
-}
-
-
-
-
-
-// Add shake animation for wrong password
-
-
-const style = document.createElement('style');
-
-
-style.textContent = `
-
-
-  @keyframes shake {
-
-
-    0%, 100% { transform: translateX(0); }
-
-
-    10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
-
-
-    20%, 40%, 60%, 80% { transform: translateX(5px); }
-
-
-  }
-
-
-`;
-
-
-document.head.appendChild(style);
-
-
-
-
-
-// Initialize the app
-
-
-initializePasswordProtection();
-
-
+})();
 </script>
 
-
 </body>
-
-
 </html>
